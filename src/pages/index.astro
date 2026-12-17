@@ -1,0 +1,19 @@
+---
+const title = "knip astro script src repro";
+---
+
+<html lang="en">
+	<head>
+		<title>{title}</title>
+	</head>
+	<body>
+		<!-- reported as unused by knip -->
+		<script src="../scripts/relative.ts"></script>
+		<!-- reported as unused by knip -->
+		<script src="@/scripts/aliased.ts"></script>
+		<!-- found by knip -->
+		<script>
+			import "../scripts/inline.ts";
+		</script>
+	</body>
+</html>
